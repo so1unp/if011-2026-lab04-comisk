@@ -1,7 +1,9 @@
 CC=gcc
 BIN=./bin
-CFLAGS=-g -Wall -Wextra -Wshadow -Wconversion -Wunreachable-code
 
+CFLAGS=-g -Wall -Wextra -Wshadow -Wconversion -Wunreachable-code -std=gnu99
+INCLUDES=-I"./header/."
+LDFLAGS=-lpthread -lncurses -lrt
 PROG=nave estacion servidor
 
 LIST=$(addprefix $(BIN)/, $(PROG))
@@ -10,10 +12,10 @@ LIST=$(addprefix $(BIN)/, $(PROG))
 all: $(LIST)
 
 $(BIN)/%: %.c
-	$(CC) -o $@ $< $(CFLAGS)
+	$(CC) -o $@ $< $(CFLAGS) $(LDFLAGS) $(INCLUDES)
 
 %: %.c
-	$(CC) -o $(BIN)/$@ $< $(CFLAGS)
+	$(CC) -o $(BIN)/$@ $< $(CFLAGS) $(LDFLAGS) $(INCLUDES)
 
 test:
 	@./test.sh ||:
